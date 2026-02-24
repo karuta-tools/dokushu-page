@@ -1,0 +1,494 @@
+/* 歌表示エリア */
+.kudiv {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex: 1;
+    min-height: 0;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.kudiv>div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.vertical-text-block {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    line-height: 2;
+    font-size: clamp(16px, 5vmin, 32px);
+    width: 42vw;
+    height: 100%;
+    max-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    border: 2px solid;
+    background: var(--bg-block);
+    flex-shrink: 0;
+}
+
+#prevCard {
+    border-color: var(--c-prev);
+}
+
+#nextCard {
+    border-color: var(--c-next);
+}
+
+.grey {
+    color: var(--c-grey);
+}
+
+/* ヘッダー */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    border-bottom: 1px solid rgba(15, 23, 42, .12);
+    padding: 6px 12px;
+    height: 44px;
+    position: relative;
+    z-index: 200;
+}
+
+.header-left {
+    font-weight: bold;
+    color: var(--fg);
+    font-family: monospace;
+}
+
+.hamburger {
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-panel {
+    position: absolute;
+    top: 44px;
+    right: 0;
+    background: #fff;
+    border: 1px solid rgba(15, 23, 42, .12);
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .2);
+}
+
+/* ゲージ（タイマー） */
+.gauge-wrap {
+    display: grid;
+    place-items: center;
+    flex: 1;
+    min-height: 0;
+    padding: 10px;
+}
+
+.gauge {
+    position: relative;
+    width: auto;
+    height: 100%;
+    max-height: 300px;
+    aspect-ratio: 1;
+}
+
+.gauge .segments,
+.gauge .elapsed,
+.gauge .center {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+}
+
+.gauge .segments {
+    box-shadow: var(--ring-shadow);
+    transform: rotate(0deg);
+}
+
+.gauge .elapsed {
+    pointer-events: none;
+    transition: background 0.05s linear;
+    background: conic-gradient(from 0deg, transparent 0 var(--deg), rgba(15, 23, 42, .35) var(--deg) 360deg);
+}
+
+.gauge .center {
+    inset: var(--inner-gap);
+    background: var(--bg);
+    display: grid;
+    place-items: center;
+    box-shadow: var(--ring-shadow);
+}
+
+.readout {
+    text-align: center;
+    line-height: 1.15;
+}
+
+.readout .main {
+    font-weight: 800;
+    font-size: clamp(28px, 10vmin, 48px);
+}
+
+.readout .sub {
+    color: var(--muted);
+    font-size: clamp(12px, 2.8vmin, 14px);
+}
+
+/* コントロール（ボタン） */
+.controls-center {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+}
+
+.column {
+    flex-direction: column;
+}
+
+.row {
+    flex-direction: row;
+}
+
+.btn {
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(15, 23, 42, .12);
+    background: #fff;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .06);
+    transition: transform .05s ease;
+    font-weight: 700;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn.primary {
+    background: #111827;
+    color: #fff;
+    border-color: #111827;
+}
+
+.btn.text-only {
+    background: transparent;
+    border: 1px dashed rgba(15, 23, 42, .3);
+    box-shadow: none;
+    color: var(--muted);
+    font-weight: normal;
+}
+
+.btn.text-only:hover {
+    background: #f1f5f9;
+    color: var(--fg);
+    border-color: var(--fg);
+}
+
+.field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid rgba(15, 23, 42, .12);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .06);
+}
+
+.field input[type="number"] {
+    width: 6ch;
+    padding: 4px 6px;
+    border: 1px solid rgba(15, 23, 42, .15);
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* スタート画面・オーバーレイ */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+.modal {
+    background: var(--bg);
+    padding: 32px;
+    border-radius: 24px;
+    width: min(90%, 400px);
+    text-align: center;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.modal h1 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: var(--fg);
+}
+
+.modal p {
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+.start-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn.large {
+    padding: 16px;
+    font-size: 20px;
+}
+
+.btn.small {
+    padding: 4px 8px;
+    font-size: 14px;
+}
+
+/* 札選択ピッカー */
+.picker-modal {
+    width: min(95%, 600px);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.picker-controls {
+    display: none;
+    /* Deprecated */
+}
+
+/* New Toolbar */
+.picker-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.sort-grp,
+.action-grp {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.sort-grp .btn.active {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+}
+
+/* Content Area */
+.picker-content {
+    flex: 1;
+    overflow-y: auto;
+    border: 1px solid rgba(15, 23, 42, .12);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+/* Section View */
+.section-block {
+    margin-bottom: 16px;
+}
+
+.section-header {
+    font-weight: bold;
+    background: #f1f5f9;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    transition: background 0.1s;
+}
+
+.section-header:hover {
+    background: #e2e8f0;
+}
+
+.section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 6px;
+}
+
+/* Matrix View */
+.matrix-container {
+    display: flex;
+    justify-content: center;
+}
+
+.matrix-table {
+    border-collapse: separate;
+    border-spacing: 2px;
+}
+
+.matrix-cell,
+.matrix-header {
+    width: 32px;
+    height: 32px;
+    text-align: center;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    user-select: none;
+}
+
+.matrix-header {
+    background: #f1f5f9;
+    font-weight: bold;
+    color: var(--muted);
+}
+
+.matrix-header:hover {
+    background: #cbd5e1;
+}
+
+.matrix-cell {
+    border: 1px solid rgba(15, 23, 42, .1);
+    background: #fff;
+    transition: all 0.1s;
+}
+
+.matrix-cell.selected {
+    background: var(--c-next);
+    color: #fff;
+    border-color: var(--c-next);
+}
+
+.matrix-cell.empty {
+    background: transparent;
+    border: none;
+    cursor: default;
+}
+
+.matrix-header.selected,
+.section-header.selected {
+    background: #14532d;
+    color: #fff;
+    border-color: #14532d;
+}
+
+.card-item {
+    padding: 8px 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(15, 23, 42, .12);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    background: #fff;
+    transition: all 0.1s;
+    user-select: none;
+    color: var(--fg);
+    text-align: center;
+}
+
+.card-item.selected {
+    background: var(--c-next);
+    color: #fff;
+    border-color: var(--c-next);
+}
+
+.picker-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.selection-count {
+    text-align: center;
+    font-weight: bold;
+    color: var(--c-next);
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Long Vowel Visualization (Reverted to Shapes) */
+.long-vowel-1,
+.long-vowel-2,
+.trailing-wave {
+    display: inline-block;
+    /* vertical-align: middle; removed to rely on baseline */
+    width: 1em; /* Standard font width */
+    position: relative;
+}
+
+/* 
+ * Short line (ー)
+ * Use linear-gradient to draw a 2px vertical line in the exact center.
+ */
+.long-vowel-1 {
+    height: 0.4em;
+    background: linear-gradient(to right, 
+        transparent calc(50% - 1px), 
+        currentColor calc(50% - 1px), 
+        currentColor calc(50% + 1px), 
+        transparent calc(50% + 1px)
+    );
+}
+
+/* 
+ * Long line (ーー)
+ * Spans 1.1em height.
+ */
+.long-vowel-2 {
+    height: 0.9em;
+    background: linear-gradient(to right, 
+        transparent calc(50% - 1px), 
+        currentColor calc(50% - 1px), 
+        currentColor calc(50% + 1px), 
+        transparent calc(50% + 1px)
+    );
+}
+
+/* 
+ * Triangle Trail (▼)
+ * Use clip-path on the element itself filled with currentColor.
+ */
+.trailing-wave {
+    height: 2em;
+    background: currentColor;
+    clip-path: polygon(
+        calc(50% - 3px) 0, 
+        calc(50% + 3px) 0, 
+        50% 100%
+    );
+}
+
+/* Ensure no pseudo-elements interfere */
+.long-vowel-1::after,
+.long-vowel-2::after,
+.trailing-wave::after,
+.trailing-wave::before {
+    content: none;
+    display: none;
+}
